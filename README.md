@@ -118,9 +118,9 @@ Purpose: validate user density and willingness to pay.
 
 ## Why This Project Matters
 
-* Establishes **core spatial systems**: indexing, grid management, real-time sync.
-* Provides **entity management at scale**.
-* Lays the foundation for future **3D world expansion**.
+* Establishes **core spatial systems**: indexing, grid management, real-time sync
+* Provides **entity management at scale**
+* Lays the foundation for future **3D world expansion**
 
 ---
 
@@ -149,7 +149,63 @@ v-earth/
 ├── docs/              # Design docs, API spec, user flow
 ├── mini-games/        # Mini-game logic/templates
 ├── scripts/           # Utilities, deployment scripts
+├── python-ai/         # Optional Python AI module
 └── README.md
-'''
+```
 
-I can also **draft a short `Contributing.md` and setup instructions** so this repo is immediately ready for team collaboration and running the MVP locally. Do you want me to do that next?
+---
+
+## Docker Setup (Recommended)
+
+V-Earth uses Docker for the **Go backend** and optional **Python AI module**. Other components like Flutter and scripts run locally. This ensures consistent environments and simplifies team collaboration.
+
+### Prerequisites
+
+* Install [Docker](https://www.docker.com/) and [Docker Compose](https://docs.docker.com/compose/).
+
+### Build & Run
+
+```bash
+docker-compose up --build
+```
+
+* Go backend → port `8080`
+* Python AI (optional) → port `5000`
+* Redis/PostgreSQL → default ports if included
+
+**Notes:**
+
+* Backend and AI run in containers to isolate dependencies.
+* Flutter client and scripts run directly on developer machines.
+
+---
+
+## Collaboration Workflow
+
+1. **Feature Branches:** Each teammate works on a separate branch.
+
+   ```bash
+   git checkout -b feature-x
+   ```
+2. **Pull Requests (PRs):** All changes must go through a PR to `main`.
+3. **Review & Merge:** PRs are reviewed and approved before merging.
+4. **Protected Main Branch:** No direct pushes; ensures stability.
+5. **Contribution Tracking:** Commits via PRs are linked to each teammate’s GitHub profile.
+
+---
+
+## Adding AI / Python Modules
+
+* Python modules can be added in `python-ai/`
+* Go backend communicates via **HTTP or gRPC**
+* This allows AI or analytics without changing the core Go backend
+
+---
+
+## Notes
+
+* Docker is lightweight and reproducible; suitable even for normal laptops.
+* Only backend and Python modules need containers initially.
+* Main branch updates **only via PR → review → merge**, keeping history safe and linear.
+
+---
