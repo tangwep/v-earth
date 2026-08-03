@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TamperLess - Energy Meter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>TamperLess</h1>
+    <p>Energy Meter Dashboard</p>
+
+    <div class="card">
+
+        <label>Meter ID</label>
+        <input id="meterId" type="number" placeholder="1">
+
+        <label>Total Energy (Wh)</label>
+        <input id="energy" type="number" placeholder="5200">
+
+        <label>
+            <input id="tamper" type="checkbox">
+            Tamper Detected
+        </label>
+
+        <button onclick="updateMeter()">
+            Update Meter
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Latest Reading</h2>
+
+        <p><b>Meter ID:</b> <span id="outMeter">-</span></p>
+
+        <p><b>Energy:</b> <span id="outEnergy">-</span> Wh</p>
+
+        <p><b>Tamper:</b> <span id="outTamper">-</span></p>
+
+        <p><b>Timestamp:</b> <span id="outTime">-</span></p>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
